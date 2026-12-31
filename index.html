@@ -40,18 +40,21 @@ p,h1,h2,h3,figure{margin:0}
 .monogram span:first-child{position:absolute;top:0;left:0}
 .monogram span:nth-child(2){position:absolute;bottom:0;right:0}
 .monogram i{position:absolute;top:2.15em;left:41%;font:italic .25em/1 Georgia,serif}
-.hero-photo{position:absolute;inset:0;overflow:hidden;background:#34382a;clip-path:inset(var(--hero-top,0%) var(--hero-edge,0%) var(--hero-bottom,0%))}
-.hero-photo img{width:100%;height:100%;object-fit:cover;transform:translateY(var(--hero-y,0px)) scale(var(--hero-scale,1))}
-.hero-scene::after{opacity:.034}
-.hero-photo::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 70% 50% at var(--light-x,25%) 28%,#ebc89238,transparent 72%);mix-blend-mode:screen}
-.hero-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#17191291,transparent 28%,transparent 55%,#151711b8);opacity:var(--hero-shade,1);pointer-events:none}
-.cover-top{position:absolute;inset:max(19px,env(safe-area-inset-top)) 23px auto;display:flex;align-items:center;justify-content:space-between;transform:translateY(var(--date-y,0px))}
+.hero-photo{position:absolute;inset:0;overflow:hidden;background:#34382a}
+.hero-photo img{width:100%;height:100%;object-fit:cover;will-change:transform}
+.hero-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#17191291,transparent 28%,transparent 55%,#151711b8)}
+.hero-matte{position:absolute;background:var(--night);pointer-events:none}
+.hero-matte-top{inset:0 0 auto;height:12%;transform:translate3d(0,-100%,0)}
+.hero-matte-bottom{inset:auto 0 0;height:29%;transform:translate3d(0,100%,0)}
+.hero-matte-left{inset:0 auto 0 0;width:8%;transform:translate3d(-100%,0,0)}
+.hero-matte-right{inset:0 0 0 auto;width:8%;transform:translate3d(100%,0,0)}
+.cover-top{position:absolute;inset:max(19px,env(safe-area-inset-top)) 23px auto;display:flex;align-items:center;justify-content:space-between}
 .cover-top .monogram{font-size:42px}
 .cover-date{font:500 clamp(29px,8vw,40px)/1 var(--serif);font-variant-numeric:lining-nums;text-shadow:0 1px 8px #1118}
-.hero-info{position:absolute;inset:auto 17px max(22px,calc(env(safe-area-inset-bottom) + 12px));text-align:center;transform:translateY(var(--names-y,0px));text-shadow:0 2px 9px #10120d,0 1px 2px #10120dbb}
+.hero-info{position:absolute;inset:auto 17px max(22px,calc(env(safe-area-inset-bottom) + 12px));text-align:center;text-shadow:0 2px 9px #10120d,0 1px 2px #10120dbb}
 .hero-info h1{font:500 clamp(32px,10vw,47px)/1.24 var(--ko);letter-spacing:.02em;word-break:keep-all}
 .amp{font:italic .92em var(--serif);padding:0 .23em}
-.hero-date{font-size:14px;font-weight:600;margin-top:13px;transform:translateY(var(--info-y,0px))}
+.hero-date{font-size:14px;font-weight:600;margin-top:13px}
 .hero-venue{font-size:14px;display:flex;flex-wrap:wrap;justify-content:center;gap:0 .55em}
 .hero-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:0 20px;margin-top:5px}
 .hero-cue{height:44px;display:inline-flex;justify-content:center;align-items:center;padding:0;font-size:12px;gap:8px}
@@ -134,7 +137,8 @@ section{padding:82px 28px;position:relative}
 .account .outline{padding-inline:11px;background:var(--paper);white-space:nowrap}
 .ending{padding:0;text-align:center;background:var(--night);color:var(--cream)}
 .end-photo{height:clamp(330px,124vw,555px);position:relative;overflow:hidden;background:#34382a;isolation:isolate}
-.end-photo img{height:100%;object-fit:cover;object-position:center 41%;transform:scale(var(--end-scale,1));filter:brightness(var(--end-bright,1)) saturate(var(--end-sat,1))}
+.end-photo img{height:100%;object-fit:cover;object-position:center 41%;will-change:transform}
+.end-tone{position:absolute;inset:0;pointer-events:none;background:#262a20;opacity:0;will-change:opacity}
 .end-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#262a20,transparent 42%);pointer-events:none}
 .end-content{padding:12px 24px calc(35px + env(safe-area-inset-bottom))}
 .end-content h2{font:400 clamp(76px,23vw,117px)/.84 var(--serif);letter-spacing:-.05em;margin:0 0 24px}
@@ -152,6 +156,9 @@ section{padding:82px 28px;position:relative}
   animation-delay:calc(var(--i,0) * .13s)
 }
 @keyframes lineReveal{from{clip-path:inset(0 0 100%);transform:translateY(90%)}to{clip-path:inset(0);transform:none}}
+.cinematic .end-message .kinetic-line > span{clip-path:none;transform:translate3d(0,100%,0)}
+.cinematic .end-message.visible .kinetic-line > span{animation-name:endLineReveal}
+@keyframes endLineReveal{from{transform:translate3d(0,100%,0)}to{transform:translate3d(0,0,0)}}
 #invitation{padding-block:90px 73px;background:var(--cream)}
 #invitation .section-head h2{font-size:clamp(24px,7.3vw,34px)}
 .invite-copy{font-family:var(--ko);font-size:16px;line-height:2.12}
@@ -197,6 +204,7 @@ form .solid{width:100%}
 #viewerNext{transform:translateX(100%)}
 .photo-transition{position:fixed;z-index:2;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#211f1d;pointer-events:none}
 .photo-transition img{flex:none;max-width:none;display:block}
+.opening .photo-transition,.opening .photo-transition img{will-change:transform}
 .viewer-stage img{width:100%;height:100%;min-height:0;object-fit:contain;transform-origin:center;user-select:none;-webkit-user-drag:none}
 .toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translate(-50%,12px);background:var(--ink);color:white;padding:10px 19px;font-size:13px;opacity:0;pointer-events:none;z-index:60;transition:opacity .2s,transform .2s;max-width:90%;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -214,7 +222,7 @@ dialog{max-height:90vh;max-height:90dvh;overscroll-behavior:contain}
 .opening[open]{display:grid;place-items:center;animation:none}
 .opening::backdrop{background:transparent}
 .opening-scene{position:absolute;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr);justify-items:center;align-items:center;padding:max(37px,env(safe-area-inset-top)) 19px max(80px,calc(env(safe-area-inset-bottom) + 75px));background:radial-gradient(ellipse at 48% 35%,#f8f0e3,#ded0ba);isolation:isolate}
-.opening-scene::after,.hero-scene::after{content:'';position:absolute;inset:0;pointer-events:none;background-image:var(--grain);opacity:.13;z-index:3}
+.opening-scene::after{content:'';position:absolute;inset:0;pointer-events:none;background-image:var(--grain);opacity:.13;z-index:3}
 .opening-caption{text-align:center;line-height:1.1}
 .opening-caption strong{display:block;font:400 clamp(52px,15vw,88px)/.91 var(--serif);letter-spacing:-.045em}
 .opening-caption time{display:block;font:500 20px var(--serif);font-variant-numeric:lining-nums;letter-spacing:.1em;margin-top:13px}
@@ -242,7 +250,9 @@ dialog{max-height:90vh;max-height:90dvh;overscroll-behavior:contain}
   .cinematic .cover{min-height:0}
   .cinematic .hero-scene{position:relative}
   .motion-ready .reveal,.cinematic .kinetic-line > span,.date-display,.album-slide img,.hero-photo img,.cover-top,.hero-info,.hero-date,.end-photo img{opacity:1;transform:none;clip-path:none;filter:none}
-  .hero-photo{clip-path:none}
+  .hero-photo img,.cover-top,.hero-info,.hero-date,.end-photo img{transform:none!important;will-change:auto}
+  .hero-matte,.end-tone{display:none}
+  .hero-shade{opacity:1!important}
 }
 </style>
 </head>
@@ -251,7 +261,7 @@ dialog{max-height:90vh;max-height:90dvh;overscroll-behavior:contain}
 <main class="book" id="top">
 <noscript><p class="center">일부 기능을 이용하려면 JavaScript를 켜 주세요.</p></noscript>
 <header class="cover"><div class="hero-scene">
-<div class="hero-photo"><img id="hero" src="assets/images/couple-1070.webp" width="1350" height="1800" alt="나란히 앉아 찍은 두 사람의 셀카" fetchpriority="high"></div>
+<div class="hero-photo"><img id="hero" src="assets/images/couple-1070.webp" width="1350" height="1800" alt="나란히 앉아 찍은 두 사람의 셀카" fetchpriority="high"><span class="hero-shade" aria-hidden="true"></span><span class="hero-matte hero-matte-top" aria-hidden="true"></span><span class="hero-matte hero-matte-bottom" aria-hidden="true"></span><span class="hero-matte hero-matte-left" aria-hidden="true"></span><span class="hero-matte hero-matte-right" aria-hidden="true"></span></div>
 <div class="cover-top"><span class="monogram" aria-hidden="true"><span>S</span><span>K</span><i>&amp;</i></span><time class="cover-date" id="coverDate" datetime="2027-06-19">2027.06.19</time></div>
 <div class="hero-info">
 <h1 id="heroTitle" tabindex="-1"><span data-value="groom">소정환</span><span class="amp">&amp;</span><span data-value="bride">김은솔</span></h1>
@@ -310,7 +320,7 @@ dialog{max-height:90vh;max-height:90dvh;overscroll-behavior:contain}
 <div id="accountList"></div>
 </section>
 <section class="ending end-sequence">
-<div class="end-photo"><img id="endImage" src="assets/images/couple-0134.webp" width="1080" height="1440" alt="식탁 앞에서 장난스럽게 포즈를 취한 두 사람" loading="lazy"></div>
+<div class="end-photo"><img id="endImage" src="assets/images/couple-0134.webp" width="1080" height="1440" alt="식탁 앞에서 장난스럽게 포즈를 취한 두 사람" loading="lazy"><span class="end-tone" aria-hidden="true"></span></div>
 <div class="end-content"><div class="end-message kinetic-group">
 <h2 class="kinetic-line"><span>Thank you</span></h2>
 <p class="kinetic-line" style="--i:1"><span>저희의 소중한 날을 함께해 주셔서 감사합니다.</span></p>
@@ -1018,48 +1028,73 @@ if (CONFIG.music) {
 }
 const cover = document.querySelector('.cover');
 const heroScene = document.querySelector('.hero-scene');
+const heroImage = $('hero');
+const heroShade = document.querySelector('.hero-shade');
+const heroMats = [...document.querySelectorAll('.hero-matte')];
+const heroTop = document.querySelector('.cover-top');
+const heroInfo = document.querySelector('.hero-info');
+const heroDate = $('heroDate');
 const dateStage = document.querySelector('.date-stage');
 const endPhoto = document.querySelector('.end-photo');
+const endImage = $('endImage');
+const endTone = document.querySelector('.end-tone');
+const scrollProgress = $('progress');
 const clamp = value => Math.max(0, Math.min(1, value));
 const sceneProgress = (rect, from, to) => clamp((from - rect.top) / (from - to));
 const setScene = (element, values) => {
   for (const [name, value] of Object.entries(values)) element.style.setProperty('--' + name, value);
 };
 let framePending = false;
+let previousHero = -1, previousHeroWidth = 0, previousEnd = -1;
 function updateScroll() {
   framePending = false;
   if (document.body.style.position === 'fixed') return;
   const viewport = window.innerHeight;
+  const scrollY = window.scrollY;
   const max = document.documentElement.scrollHeight - viewport;
-  $('progress').style.transform = 'scaleX(' + (max > 0 ? clamp(window.scrollY / max) : 0) + ')';
-  if (reduced.matches) return;
-
-  const coverRect = cover.getBoundingClientRect();
-  if (coverRect.bottom >= 0 || coverRect.top >= -viewport) {
-    const heroWidth = heroScene.clientWidth;
-    const progress = clamp(-coverRect.top / Math.max(1, cover.offsetHeight - heroScene.offsetHeight));
-    setScene(heroScene, {
-      'hero-edge':(progress * 8) + '%', 'hero-top':(progress * 12) + '%', 'hero-bottom':(progress * 29) + '%',
-      'hero-scale':1 + progress * .22, 'hero-y':(-progress * heroWidth * .15) + 'px',
-      'hero-shade':1 - progress * .72, 'light-x':(20 + progress * 63) + '%',
-      'date-y':(progress * heroWidth * .045) + 'px', 'names-y':(-progress * heroWidth * .11) + 'px',
-      'info-y':(-progress * heroWidth * .027) + 'px'
-    });
+  const pageProgress = max > 0 ? clamp(scrollY / max) : 0;
+  if (reduced.matches) {
+    scrollProgress.style.transform = 'scaleX(' + pageProgress + ')';
+    return;
   }
 
+  // Read scene geometry before applying transforms or opacity.
+  const coverRect = cover.getBoundingClientRect();
+  const heroWidth = heroScene.clientWidth;
+  const heroRange = coverRect.height - heroScene.offsetHeight;
   const dateRect = dateStage.getBoundingClientRect();
+  const endRect = endPhoto.getBoundingClientRect();
+  const heroProgress = clamp(-coverRect.top / Math.max(1, heroRange));
+  const endProgress = sceneProgress(endRect, viewport * .84, -endRect.height * .42);
+  scrollProgress.style.transform = 'scaleX(' + pageProgress + ')';
+
+  if (heroProgress !== previousHero || heroWidth !== previousHeroWidth) {
+    previousHero = heroProgress;
+    previousHeroWidth = heroWidth;
+    const shift = (1 - heroProgress) * 100;
+    heroImage.style.transform = 'translate3d(0,' + (-heroProgress * heroWidth * .15) + 'px,0) scale(' + (1 + heroProgress * .22) + ')';
+    heroMats[0].style.transform = 'translate3d(0,' + -shift + '%,0)';
+    heroMats[1].style.transform = 'translate3d(0,' + shift + '%,0)';
+    heroMats[2].style.transform = 'translate3d(' + -shift + '%,0,0)';
+    heroMats[3].style.transform = 'translate3d(' + shift + '%,0,0)';
+    heroShade.style.opacity = 1 - heroProgress * .72;
+    heroTop.style.transform = 'translate3d(0,' + (heroProgress * heroWidth * .045) + 'px,0)';
+    heroInfo.style.transform = 'translate3d(0,' + (-heroProgress * heroWidth * .11) + 'px,0)';
+    heroDate.style.transform = 'translate3d(0,' + (-heroProgress * heroWidth * .027) + 'px,0)';
+  }
+
   if (dateRect.bottom >= -viewport && dateRect.top <= viewport * 1.5) {
     const progress = sceneProgress(dateRect, viewport * .64, viewport * .13);
     setScene(dateStage, {
-      'date-scale':1 - progress * .47, 'date-travel':(progress * dateStage.clientHeight * .31) + 'px',
-      'date-travel-x':(-progress * dateStage.clientWidth * .07) + 'px'
+      'date-scale':1 - progress * .47, 'date-travel':(progress * dateRect.height * .31) + 'px',
+      'date-travel-x':(-progress * dateRect.width * .07) + 'px'
     });
   }
 
-  const endRect = endPhoto.getBoundingClientRect();
-  if (endRect.bottom >= -viewport && endRect.top < viewport * 1.5) {
-    const progress = sceneProgress(endRect, viewport * .84, -endRect.height * .42);
-    setScene(endPhoto, {'end-scale':1 + progress * .27, 'end-bright':1 - progress * .30, 'end-sat':1 - progress * .35});
+  if (endProgress !== previousEnd) {
+    previousEnd = endProgress;
+    endImage.style.transform = 'translateZ(0) scale(' + (1 + endProgress * .27) + ')';
+    endTone.style.opacity = endProgress * .34;
   }
 }
 function queueScroll() {
@@ -1110,13 +1145,50 @@ function rememberOpening() {
 }
 function playOpening() {
   if (opening.open || document.querySelector('dialog[open]')) return;
-  const root = document.documentElement;
-  root.style.scrollBehavior = 'auto';
-  window.scrollTo(0,0);
-  root.style.scrollBehavior = '';
+  window.scrollTo({top:0, behavior:'instant'});
   updateScroll();
   opening.dataset.phase = 'sealed';
   openDialog(opening);
+}
+function animateOpeningPhoto(source, from, to, easing) {
+  const width = source.offsetWidth, height = source.offsetHeight;
+  const imageRatio = source.naturalWidth / source.naturalHeight;
+  const finalImageWidth = Math.max(to.width, to.height * imageRatio);
+  const initialImageWidth = Math.max(width, height * imageRatio);
+  const dx = from.left + from.width / 2 - to.left - to.width / 2;
+  const dy = from.top + from.height / 2 - to.top - to.height / 2;
+  const frame = make('div', undefined, 'photo-transition');
+  const image = make('img');
+  frame.setAttribute('aria-hidden','true');
+  Object.assign(frame.style, {left:to.left + 'px',top:to.top + 'px',width:to.width + 'px',height:to.height + 'px'});
+  Object.assign(image.style, {width:finalImageWidth + 'px',height:finalImageWidth / imageRatio + 'px'});
+  image.alt = '';
+  image.src = source.currentSrc || source.src;
+  frame.append(image);
+  opening.append(frame);
+
+  // Counter-scale the photo as its frame changes aspect ratio.
+  const frames = [], imageFrames = [];
+  for (let i = 0; i <= 16; i++) {
+    const remaining = 1 - i / 16;
+    const sx = 1 + (width / to.width - 1) * remaining;
+    const sy = 1 + (height / to.height - 1) * remaining;
+    const cover = 1 + (initialImageWidth / finalImageWidth - 1) * remaining;
+    frames.push({transform:'translate3d(' + dx * remaining + 'px,' + dy * remaining + 'px,0) rotate(' + -5 * remaining + 'deg) scale(' + sx + ',' + sy + ')'});
+    imageFrames.push({transform:'scale(' + cover / sx + ',' + cover / sy + ')'});
+  }
+  const options = {duration:620, easing, fill:'both'};
+  const outer = frame.animate(frames, options);
+  const inner = image.animate(imageFrames, options);
+  finishOpeningMorph = () => {
+    outer.onfinish = null;
+    outer.cancel();
+    inner.cancel();
+    frame.remove();
+    finishOpeningMorph = undefined;
+    if (opening.open) opening.close();
+  };
+  outer.onfinish = finishOpeningMorph;
 }
 function openEnvelope() {
   if (opening.dataset.phase !== 'sealed') return;
@@ -1150,16 +1222,7 @@ function openEnvelope() {
     const from = source.getBoundingClientRect();
     if (!source.naturalWidth || !from.width || !to.height) { opening.close(); return; }
     opening.dataset.phase = 'handoff';
-    const ratio = source.naturalWidth / source.naturalHeight;
-    const width = source.offsetWidth, height = source.offsetHeight;
-    const coverWidth = Math.max(width, height * ratio);
-    const destinationWidth = Math.max(to.width, to.height * ratio);
-    finishOpeningMorph = photoMorph(opening, source, photoPose(from,width,height,-5), photoPose(to,to.width,to.height),
-      imagePose(coverWidth,ratio), imagePose(destinationWidth,ratio),
-      {duration:690,easing,fill:'both'}, () => {
-        finishOpeningMorph = undefined;
-        if (opening.open) opening.close();
-      });
+    animateOpeningPhoto(source, from, to, easing);
     source.style.visibility = 'hidden';
     move($('openingScene'), [{opacity:1},{opacity:0}], 510, 80);
   };
