@@ -9,7 +9,8 @@ cd /Users/jeonghwanso/workspace/wedding
 python3 -m http.server 8000
 ```
 
-`http://localhost:8000/wedding_v2/`
+- 로컬: `http://localhost:8000/wedding_v2/`  
+- **배포:** [https://sjh010.github.io/wedding/wedding_v2/](https://sjh010.github.io/wedding/wedding_v2/)
 
 디자인·여백 조정: `index.html` 상단 CSS `:root` (`--gray-section`, `--sect-gap` 등).
 
