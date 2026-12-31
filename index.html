@@ -13,11 +13,14 @@
 <meta name="theme-color" content="#FAF8F4">
 <title>소정환 &amp; 김은솔 결혼합니다</title>
 <link rel="preload" as="image" href="assets/images/couple-1070.webp">
+<link rel="preload" as="font" href="assets/fonts/NotoSerifKR.woff2" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:Cormorant;src:url('assets/fonts/CormorantGaramond.ttf') format('truetype');font-weight:300 700;font-display:swap}
-:root{--paper:#FAF8F4;--night:#262a20;--cream:#f2ebdd;--grain:url("assets/images/grain.png");--gold:#cbb68f;--sand:#F0EBE3;--ink:#302D29;--muted:#81796F;--text-muted:#6d6459;--accent:#A3917B;--line:#E1DAD0;--white:#fff;--serif:Cormorant,Georgia,serif;--ko:Georgia,'AppleMyungjo','Noto Serif KR',serif;--sans:Arial,'Apple SD Gothic Neo','Malgun Gothic',sans-serif}
+@font-face{font-family:Cormorant;src:url('assets/fonts/CormorantGaramond.woff2') format('woff2');font-weight:300 700;font-display:swap}
+@font-face{font-family:'Noto Serif KR';src:url('assets/fonts/NotoSerifKR.woff2') format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:'Noto Sans KR';src:url('assets/fonts/NotoSansKR.woff2') format('woff2');font-weight:400 700;font-display:swap}
+:root{--paper:#FAF8F4;--night:#262a20;--cream:#f2ebdd;--grain:url("assets/images/grain.png");--gold:#cbb68f;--sand:#F0EBE3;--ink:#302D29;--muted:#81796F;--text-muted:#6d6459;--accent:#A3917B;--line:#E1DAD0;--white:#fff;--serif:Cormorant,Georgia,serif;--ko:'Noto Serif KR',Georgia,'AppleMyungjo',serif;--sans:'Noto Sans KR',Arial,'Apple SD Gothic Neo','Malgun Gothic',sans-serif}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:#e7e1d5;color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
 button,a,input,select{font:inherit}
 button,a{-webkit-tap-highlight-color:transparent}
@@ -1096,11 +1099,12 @@ function openEnvelope() {
   const flap = $('envelopeFlap').animate([
     {opacity:1,transform:'translateY(0)'},
     {opacity:0,transform:'translateY(-40%)'}
-  ], {duration:180,easing:'ease-out',fill:'both'});
+  ], {duration:420,easing:'ease-out',fill:'both'});
   const card = $('envelopeCard').animate([
     {transform:'translateY(0)'},
+    {transform:'translateY(-54%)',offset:.82},
     {transform:'translateY(-54%)'}
-  ], {duration:220,delay:90,easing:'ease-out',fill:'both'});
+  ], {duration:640,delay:260,easing:'ease-out',fill:'both'});
   envelopeMotions.push(flap,card);
   card.onfinish = () => {
     if (!opening.open) return;
